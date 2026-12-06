@@ -48,6 +48,7 @@ import {
 } from './lib/delivery.js';
 import { createMusicProxy } from './lib/music-proxy.js';
 import { createStaleGuard } from './lib/stale-guard.js';
+import { createKeepAlive } from './lib/keep-alive.js';
 
 // Link with the web identity so both WhatsApp and WhatsApp Business phones accept the code.
 applyPairingIdentityDefault();
@@ -852,6 +853,12 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Lightweight endpoint the keep-alive pinger (or UptimeRobot / cron-job.org) hits.
+app.get(['/api/ping', '/ping', '/healthz'], (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ ok: true, alive: true, timestamp: new Date().toISOString(), uptimeSeconds: Math.floor(process.uptime()), keepAlive: keepAlive.status() });
+});
+
 // Which commit is live, and whether the deploy branch has moved ahead of it.
 app.get('/api/version', (req, res) => {
   res.json({ ok: true, ...staleGuard.status() });
@@ -1080,9 +1087,13 @@ process.on('uncaughtException', (err) => {
 // Keeps the live site on the newest commit; only redeploys while no pairing is running.
 const staleGuard = createStaleGuard({ cwd: __dirname, isIdle: () => activeCount() === 0 });
 
+// Pings our own public URL so free hosts like Render don't put the site to sleep.
+const keepAlive = createKeepAlive();
+
 app.listen(PORT, async () => {
   console.log(`[MIAS-SESSION] Session generator online on port ${PORT}`);
   staleGuard.start();
+  keepAlive.start();
   try {
     const B = await loadBaileys();
     resolveWaVersion(B).catch(() => {});

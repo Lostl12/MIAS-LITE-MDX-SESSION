@@ -65,6 +65,19 @@ The starter downloads the bot, writes your `SESSION_ID`, installs packages and s
 
 ---
 
+## 💓 Keep-Alive (Render free plan)
+
+Render's free plan puts a site to sleep after about 15 minutes with no visitors. The site pings itself at `/api/ping` every 10 minutes so it stays awake.
+
+- **Render**: nothing to set up. Render provides `RENDER_EXTERNAL_URL` and the pinger uses it.
+- **Other hosts or a custom domain**: set `KEEP_ALIVE_URL=https://your-site.example`.
+- `KEEP_ALIVE_MS` changes the interval (1 to 14 minutes). `KEEP_ALIVE=off` turns it off.
+- Check it at `GET /api/ping` (shows last ping time and status).
+
+Tip: if the service ever gets restarted while asleep, add a free external monitor too (UptimeRobot or cron-job.org hitting `/api/ping` every 5 minutes) as a backup.
+
+---
+
 ## 🛡️ Stale Guard (always run the latest code)
 
 The site checks which commit it is running and compares it with the newest commit on `main` every 5 minutes. When `main` is ahead, it redeploys itself, **but only when no pairing is in progress**, so nobody's link gets cut off. Open pages also reload onto the new version when they're idle, and pages/scripts are never served from a stale phone cache.
