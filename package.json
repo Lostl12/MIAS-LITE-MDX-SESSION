@@ -1,0 +1,35 @@
+{
+  "name": "mias-lite-mdx-session",
+  "version": "1.0.0",
+  "description": "\u26a1 Official High-Performance Pairing Site & Short Session Generator for MIAS LITE MDX",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test test/*.test.js",
+    "postinstall": "node scripts/patch-baileys.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "pairing-code",
+    "qr-code",
+    "session-generator",
+    "mias-lite-mdx"
+  ],
+  "author": "Precious",
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:@itsliaaa/baileys@0.4.0",
+    "chalk": "^5.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pino": "^9.2.0",
+    "qrcode": "^1.5.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

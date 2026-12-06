@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="MIAS LITE MDX session generator." />
+  <title>MIAS LITE MDX · Session</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Round loader overlay on visitor entry -->
+  <div class="round-loader-overlay" id="round-loader-overlay" role="dialog" aria-modal="true" aria-label="Loading audio stream and session">
+    <div class="round-loader-card">
+      <div class="round-spinner-wrap">
+        <svg class="round-spinner" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="round-spinner-track" cx="32" cy="32" r="26"></circle>
+          <circle class="round-spinner-thumb" cx="32" cy="32" r="26"></circle>
+        </svg>
+        <span class="round-loader-icon" aria-hidden="true">M</span>
+      </div>
+      <p class="round-loader-title" id="round-loader-status">Loading…</p>
+      <div class="round-loader-bar">
+        <div class="round-loader-fill" id="round-loader-fill"></div>
+      </div>
+      <p class="round-loader-sub" id="round-loader-sub">Please wait…</p>
+      <button class="round-loader-btn" id="round-loader-btn" type="button" hidden>
+        <span>▶ Tap to Enter</span>
+      </button>
+    </div>
+  </div>
+  <div class="net-banner" id="net-banner" role="status" aria-live="polite" hidden></div>
+
+  <main class="shell">
+    <!-- Music (hidden until a sad track is available) -->
+    <section class="music" id="music" aria-label="Music" hidden>
+      <div class="music-top">
+        <div class="cover" id="music-cover" aria-hidden="true"></div>
+        <div class="music-meta">
+          <div class="music-tag-row">
+            <p class="eyebrow">Now playing</p>
+            <span class="sound-eq" id="sound-eq" aria-hidden="true">
+              <span class="eq-col"></span>
+              <span class="eq-col"></span>
+              <span class="eq-col"></span>
+              <span class="eq-col"></span>
+            </span>
+          </div>
+          <p class="music-title" id="music-title">&nbsp;</p>
+          <p class="music-artist" id="music-artist">&nbsp;</p>
+        </div>
+        <div class="music-controls">
+          <button class="icon-btn" id="music-toggle" type="button" aria-label="Play or pause" title="Play or pause">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <button class="icon-btn" id="music-next" type="button" aria-label="Next track" title="Next track">
+            <svg class="i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button class="icon-btn" id="music-mute" type="button" aria-label="Mute or unmute" title="Mute or unmute">
+            <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+            <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lyrics" id="lyrics" aria-live="polite">
+</div>
+      <div class="music-progress-wrapper" id="music-progress-wrapper" role="slider" aria-label="Seek track" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+        <div class="music-bar"><div class="music-progress" id="music-progress"></div><div class="music-scrub-handle"></div></div>
+      </div>
+      <div class="music-time-row">
+        <span class="music-time" id="music-curr-time">0:00</span>
+        <span class="music-time-badge"><span class="badge-dot"></span> HQ AUDIO</span>
+        <span class="music-time" id="music-total-time">0:00</span>
+      </div>
+      <audio id="music-audio" preload="auto" playsinline></audio>
+    </section>
+
+    <!-- Session card -->
+    <section class="card" id="card">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>MIAS LITE MDX</h1>
+            <span class="brand-pill"><span class="pill-dot"></span> Live</span>
+          </div>
+          <p class="brand-sub">Official Pairing & Session Service</p>
+        </div>
+      </header>
+
+      <!-- Step 1: where should the session be delivered? -->
+      <div class="delivery-section" id="delivery-section">
+        <p class="section-label">Step 1 · Where should we deliver your session?</p>
+        <div class="delivery-grid" role="radiogroup" aria-label="Delivery destination">
+          <button type="button" class="delivery-card" data-delivery="dm" role="radio" aria-checked="false">
+            <div class="delivery-icon" aria-hidden="true">💬</div>
+            <span class="delivery-title">WhatsApp DM</span>
+            <span class="delivery-desc">Sent to your own chat after linking</span>
+          </button>
+          <button type="button" class="delivery-card" data-delivery="browser" role="radio" aria-checked="false">
+            <div class="delivery-icon" aria-hidden="true">🌐</div>
+            <span class="delivery-title">Browser page</span>
+            <span class="delivery-desc">Shown here to copy or download</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chosen delivery summary -->
+      <div class="delivery-chip" id="delivery-chip" hidden>
+        <span>Delivery: <strong id="delivery-chip-label">WhatsApp DM</strong></span>
+        <button type="button" class="chip-change" id="delivery-change">Change</button>
+      </div>
+
+      <!-- Target Deployment Platform -->
+      <div class="platform-section" id="platform-section" hidden>
+        <p class="section-label">Target Platform</p>
+        <div class="platform-grid" role="radiogroup" aria-label="Deployment platform">
+          <button type="button" class="platform-card active" data-platform="panel" role="radio" aria-checked="true">
+            <span class="platform-badge">Recommended</span>
+            <div class="platform-icon">🖥️</div>
+            <div class="platform-meta">
+              <span class="platform-title">Panel / VPS</span>
+              <span class="platform-desc">Standalone index.js</span>
+            </div>
+          </button>
+          <button type="button" class="platform-card" data-platform="railway" role="radio" aria-checked="false">
+            <div class="platform-icon">🚂</div>
+            <div class="platform-meta">
+              <span class="platform-title">Railway</span>
+              <span class="platform-desc">1-Click deploy</span>
+            </div>
+          </button>
+          <button type="button" class="platform-card" data-platform="heroku" role="radio" aria-checked="false">
+            <div class="platform-icon">🟣</div>
+            <div class="platform-meta">
+              <span class="platform-title">Heroku</span>
+              <span class="platform-desc">Template deploy</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Link method" hidden>
+        <span class="tab-thumb" id="tab-thumb" aria-hidden="true"></span>
+        <button class="tab active" id="tab-pair" role="tab" aria-selected="true" aria-controls="panel-pair" type="button">Code</button>
+        <button class="tab" id="tab-qr" role="tab" aria-selected="false" aria-controls="panel-qr" type="button">QR</button>
+      </div>
+
+      <!-- Pairing code -->
+      <div class="panel" id="panel-pair" role="tabpanel" aria-labelledby="tab-pair" hidden>
+        <form id="pair-form" class="pair-form" autocomplete="off" novalidate>
+          <label class="field">
+            <span class="field-label">WhatsApp number</span>
+            <div class="field-wrap">
+              <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="2348012345678" maxlength="20" />
+              <button class="clear" id="phone-clear" type="button" aria-label="Clear number" hidden>×</button>
+            </div>
+          </label>
+          <button class="btn primary" id="pair-btn" type="submit">
+            <span class="btn-label">Get code</span>
+            <span class="spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+
+        <div class="code-view" id="code-view" hidden>
+          <button class="code" id="code-value" type="button" aria-label="Copy code"></button>
+          <div class="timer" aria-hidden="true"><span id="code-timer"></span></div>
+          <p class="status" id="pair-status" role="status">Waiting for link…</p>
+          <button class="btn ghost" id="pair-reset" type="button">New code</button>
+        </div>
+      </div>
+
+      <!-- QR -->
+      <div class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+        <div class="qr-frame">
+          <img id="qr-img" alt="QR code" hidden />
+          <div class="qr-loading" id="qr-loading"><span class="spinner" aria-hidden="true"></span></div>
+        </div>
+        <p class="status" id="qr-status" role="status">Preparing QR…</p>
+        <button class="btn ghost" id="qr-refresh" type="button" hidden>New QR</button>
+      </div>
+
+      <!-- Success -->
+      <div class="success" id="success" hidden>
+        <p class="eyebrow">Session ready</p>
+
+        <!-- DM delivery result -->
+        <div class="dm-result" id="dm-result" hidden>
+          <div class="dm-result-icon" id="dm-result-icon" aria-hidden="true">💬</div>
+          <p class="dm-result-title" id="dm-result-title">Sending to your WhatsApp DM…</p>
+          <p class="dm-result-sub" id="dm-result-sub">Open WhatsApp and check the chat with yourself.</p>
+          <button class="btn link" id="show-in-browser" type="button">Show it here instead</button>
+        </div>
+
+        <div class="browser-result" id="browser-result">
+        <button class="session-box" id="session-id" type="button" aria-label="Copy session ID"></button>
+        <div class="row">
+          <button class="btn primary" id="copy-session" type="button">Copy session ID</button>
+          <button class="btn ghost" id="copy-env" type="button">Copy SESSION_ID</button>
+        </div>
+
+        <div class="platform-switch-tabs" role="tablist" aria-label="Deployment options">
+          <button class="plat-tab active" id="tab-plat-panel" type="button" data-plat="panel">Panel / VPS</button>
+          <button class="plat-tab" id="tab-plat-railway" type="button" data-plat="railway">Railway</button>
+          <button class="plat-tab" id="tab-plat-heroku" type="button" data-plat="heroku">Heroku</button>
+        </div>
+
+        <!-- Panel details -->
+        <div class="plat-pane" id="pane-panel">
+          <button class="btn primary btn-highlight" id="download-zip-btn" type="button">
+            <span>📥 Download panel zip</span>
+          </button>
+          <div class="deploy-steps">
+            <p class="steps-title">Panel / VPS Setup Steps:</p>
+            <ol>
+              <li>Upload <code>MIAS-LITE-MDX-panel.zip</code> to your panel's <strong>Files</strong> page.</li>
+              <li>Tap the zip and choose <strong>Unarchive</strong>. You'll get <code>index.js</code>, <code>package.json</code> and <code>tsconfig.json</code>. Keep all of them.</li>
+              <li>In <strong>Startup</strong>, set the main/startup file to <code>index.js</code>.</li>
+              <li>Press <strong>Start</strong>. It downloads the bot, adds your session and boots it. The first start takes a few minutes.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Railway details -->
+        <div class="plat-pane" id="pane-railway" hidden>
+          <a class="btn primary btn-highlight" id="railway-deploy-btn" href="https://railway.com/new" target="_blank" rel="noopener noreferrer">
+            <span>🚂 Deploy on Railway</span>
+          </a>
+          <div class="deploy-steps">
+            <p class="steps-title">Railway Setup Steps:</p>
+            <ol>
+              <li>Click <strong>Deploy on Railway</strong> above.</li>
+              <li>Add Environment Variable: <code>SESSION_ID</code> = your copied session.</li>
+              <li>Launch! The bot will boot and connect automatically.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Heroku details -->
+        <div class="plat-pane" id="pane-heroku" hidden>
+          <a class="btn primary btn-highlight" id="heroku-deploy-btn" href="https://dashboard.heroku.com/new?template=https://github.com/precious125588/MIAS-LITE-MDX" target="_blank" rel="noopener noreferrer">
+            <span>🟣 Deploy on Heroku</span>
+          </a>
+          <div class="deploy-steps">
+            <p class="steps-title">Heroku Setup Steps:</p>
+            <ol>
+              <li>Click <strong>Deploy on Heroku</strong> above to open the template.</li>
+              <li>Paste your session into the <code>SESSION_ID</code> config field.</li>
+              <li>Click <strong>Deploy App</strong> at the bottom.</li>
+            </ol>
+          </div>
+        </div>
+
+        </div>
+
+        <p class="status" id="dm-status"></p>
+        <button class="btn link" id="new-session" type="button">Start again</button>
+      </div>
+
+      <p class="fine">Your session is private. Keep it to yourself.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

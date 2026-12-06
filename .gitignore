@@ -1,0 +1,10 @@
+node_modules/
+temp_auth/
+sessions/
+.env
+npm-debug.log*
+.DS_Store
+
+# Local persistent credential stores (never commit these)
+sessions/
+temp_auth/
